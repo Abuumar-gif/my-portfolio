@@ -1,15 +1,15 @@
 /* Layout: 12-column bento grid of hard-edged tiles; big intro tile + portrait tile on top, then skills, projects, leadership, education, contact tiles */
 :root{
-  --bg:#F6F3EC; --tile:#FFFFFF; --ink:#16130C; --muted:#5E5848; --sun:#FFC83D; --sun-ink:#16130C; --sky:#BFD7FF; --mint:#C6EBD3; --rose:#FFD3CC;
+  --bg:#F6F3EC; --tile:#FFFFFF; --ink:#16130C; --muted:#5E5848; --sun:#FFC83D; --sun-ink:#16130C; --sky:#BFD7FF; --mint:#C6EBD3; --rose:#FFD3CC; --lilac:#DDD2FF;
   --shadow:#16130C;
   --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --f-body:"DM Sans","Segoe UI",system-ui,sans-serif;
   --f-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#13110C; --tile:#1D1A12; --ink:#F6F1E3; --muted:#B5AD97; --sun:#FFC83D; --sun-ink:#16130C; --sky:#22314F; --mint:#1F3A2B; --rose:#4A2A25; --shadow:#000; color-scheme:dark}}
+  --bg:#13110C; --tile:#1D1A12; --ink:#F6F1E3; --muted:#B5AD97; --sun:#FFC83D; --sun-ink:#16130C; --sky:#22314F; --mint:#1F3A2B; --rose:#4A2A25; --lilac:#2D2552; --shadow:#000; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#13110C; --tile:#1D1A12; --ink:#F6F1E3; --muted:#B5AD97; --sun:#FFC83D; --sun-ink:#16130C; --sky:#22314F; --mint:#1F3A2B; --rose:#4A2A25; --shadow:#000; color-scheme:dark}
+  --bg:#13110C; --tile:#1D1A12; --ink:#F6F1E3; --muted:#B5AD97; --sun:#FFC83D; --sun-ink:#16130C; --sky:#22314F; --mint:#1F3A2B; --rose:#4A2A25; --lilac:#2D2552; --shadow:#000; color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -42,13 +42,14 @@ a{color:inherit}
 .stat strong{font:800 26px/1.1 var(--f-display);letter-spacing:-.02em}
 .s-about{grid-column:span 7}
 .s-skills{grid-column:span 5;background:var(--sky)}
+.s-p0{grid-column:span 12;background:var(--lilac)}
 .s-p1{grid-column:span 6;background:var(--mint)}
 .s-p2{grid-column:span 6;background:var(--rose)}
 .s-lead{grid-column:span 7}
 .s-edu{grid-column:span 5;background:var(--sky)}
 .s-contact{grid-column:span 12;background:var(--ink);color:var(--bg);box-shadow:6px 6px 0 var(--sun)}
 .s-contact h2{color:var(--bg)}
-@media(max-width:900px){.s-intro,.s-photo,.s-status,.s-about,.s-skills,.s-p1,.s-p2,.s-lead,.s-edu,.s-contact{grid-column:span 12}.s-photo{grid-row:auto;min-height:0;aspect-ratio:1/1;max-width:520px}}
+@media(max-width:900px){.s-intro,.s-photo,.s-status,.s-about,.s-skills,.s-p0,.s-p1,.s-p2,.s-lead,.s-edu,.s-contact{grid-column:span 12}.s-photo{grid-row:auto;min-height:0;aspect-ratio:1/1;max-width:520px}}
 @media(max-width:520px){.tile{padding:20px}.s-intro{padding:24px}}
 
 .tag{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--f-mono);background:var(--tile);color:var(--ink);border:2px solid var(--ink);padding:5px 12px;border-radius:99px;align-self:flex-start}
@@ -71,6 +72,13 @@ a{color:inherit}
 .proj ul:not(.chips) li{margin-bottom:6px}
 .proj ul:not(.chips) li::marker{color:var(--ink)}
 .proj .chips{margin:0 0 16px;padding:0}
+.p0-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+.p0-grid>*{min-width:0}
+.s-p0 h3{font-size:clamp(28px,4vw,42px);text-wrap:balance}
+.s-p0 .sub{font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;opacity:.75}
+.s-p0 .chips:last-child{margin-bottom:0}
+.badge{background:var(--ink);color:var(--bg);border-radius:99px;padding:2px 12px}
+@media(max-width:760px){.p0-grid{grid-template-columns:1fr;gap:6px}}
 .go{font:700 14px var(--f-body);border-bottom:2px solid currentColor;text-decoration:none}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 .tl>li{display:grid;grid-template-columns:110px 1fr;gap:16px}
@@ -93,169 +101,3 @@ a{color:inherit}
 footer{padding-block:8px 32px;font:400 13px var(--f-mono);color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(prefers-reduced-motion:no-preference){.btn{transition:transform .12s,box-shadow .12s}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-/* ===== PREMIUM PORTFOLIO ANIMATIONS ===== */
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  animation: pageReveal 0.8s ease both;
-}
-
-@keyframes pageReveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Premium card entrance */
-.tile {
-  animation: cardReveal 0.8s cubic-bezier(.2,.8,.2,1) both;
-  transition: transform 0.35s ease,
-              box-shadow 0.35s ease,
-              border-color 0.35s ease;
-}
-
-@keyframes cardReveal {
-  from {
-    opacity: 0;
-    transform: translateY(35px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Card hover effects */
-.tile:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 18px 40px rgba(255, 195, 0, 0.16);
-}
-
-/* Intro animation */
-.s-intro {
-  animation: introReveal 1s ease both;
-}
-
-@keyframes introReveal {
-  from {
-    opacity: 0;
-    transform: translateX(-35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Profile photo premium effect */
-.s-photo {
-  animation: photoReveal 1.2s ease both;
-  transition: transform 0.4s ease,
-              box-shadow 0.4s ease;
-}
-
-.s-photo:hover {
-  transform: scale(1.035) rotate(1deg);
-  box-shadow: 0 0 30px rgba(255, 195, 0, 0.3);
-}
-
-@keyframes photoReveal {
-  from {
-    opacity: 0;
-    transform: scale(0.88);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Premium buttons */
-.btn {
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(255, 195, 0, 0.25);
-}
-
-/* Floating status */
-.s-status {
-  animation: floating 3s ease-in-out infinite;
-}
-
-@keyframes floating {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-/* Skills and project hover */
-.s-skills,
-.s-p1,
-.s-p2,
-.s-lead,
-.s-edu {
-  transition: transform 0.35s ease,
-              box-shadow 0.35s ease;
-}
-
-.s-skills:hover,
-.s-p1:hover,
-.s-p2:hover,
-.s-lead:hover,
-.s-edu:hover {
-  transform: translateY(-5px);
-}
-
-/* Smooth navigation */
-.pill,
-.tag {
-  transition: all 0.3s ease;
-}
-
-.pill:hover,
-.tag:hover {
-  transform: translateY(-3px);
-}
-
-/* Contact section */
-.s-contact {
-  animation: contactReveal 1s ease both;
-}
-
-@keyframes contactReveal {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Reduced motion accessibility */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
